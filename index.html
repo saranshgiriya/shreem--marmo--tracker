@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183b34">
+  <meta name="description" content="Private, local customer and follow-up tracker for Shreem Marmo.">
+  <title>Shreem Marmo Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">SHREEM MARMO</p><h1>Customer Tracker</h1></div>
+    <button id="addTop" class="primary">＋ Add customer</button>
+  </header>
+  <main>
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-view="dashboard">Dashboard</button>
+      <button class="tab" data-view="pending">Pending</button>
+      <button class="tab" data-view="calendar">Visits</button>
+      <button class="tab" data-view="customers">All customers</button>
+      <button class="tab" data-view="backup">Backup</button>
+    </nav>
+    <section id="app" aria-live="polite"></section>
+  </main>
+  <dialog id="customerDialog">
+    <form id="customerForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">CUSTOMER DETAILS</p><h2 id="formTitle">Add customer</h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Close">✕</button></div>
+      <input type="hidden" id="customerId">
+      <div class="form-grid">
+        <label class="wide">Customer name <span class="required">*</span><input id="name" required maxlength="120" autocomplete="name"></label>
+        <button type="button" id="pickContact" class="secondary wide">Choose from iPhone Contacts</button>
+        <p id="contactHint" class="hint wide">If contact selection is unavailable in this browser, enter the details below.</p>
+        <label>Location<input id="location" maxlength="120" autocomplete="address-level2"></label>
+        <label>Phone number<input id="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+        <label>Quantity requirement<input id="quantity" maxlength="120" placeholder="e.g. 500 sq ft, 20 slabs"></label>
+        <label>Follow-up date<input id="followUp" type="date"></label>
+        <label class="wide">Factory visit date (optional)<input id="visitDate" type="date"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelForm">Cancel</button><button type="submit" class="primary">Save customer</button></div>
+    </form>
+  </dialog>
+  <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+  <script src="app.js" defer></script>
+</body>
+</html>
