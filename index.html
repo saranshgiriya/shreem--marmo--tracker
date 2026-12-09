@@ -32,8 +32,8 @@
       <input type="hidden" id="customerId">
       <div class="form-grid">
         <label class="wide">Customer name <span class="required">*</span><input id="name" required maxlength="120" autocomplete="name"></label>
-        <button type="button" id="pickContact" class="secondary wide">Choose from iPhone Contacts</button>
-        <p id="contactHint" class="hint wide">If contact selection is unavailable in this browser, enter the details below.</p>
+        <button type="button" id="pickContact" class="secondary wide">Choose from Contacts / import contact</button>
+        <p id="contactHint" class="hint wide">On iPhone, save a contact from Contacts as a .vcf file, then choose it here. Manual entry is also available.</p>
         <label>Location<input id="location" maxlength="120" autocomplete="address-level2"></label>
         <label>Phone number<input id="phone" type="tel" maxlength="40" autocomplete="tel"></label>
         <label>Quantity requirement<input id="quantity" maxlength="120" placeholder="e.g. 500 sq ft, 20 slabs"></label>
@@ -45,5 +45,6 @@
   </dialog>
   <input id="restoreFile" type="file" accept="application/json,.json" hidden>
   <script src="app.js" defer></script>
+  <script src="contact-import.js" defer></script>
 </body>
 </html>
